@@ -9,7 +9,7 @@
     <span class="sep">*</span> developer
   </div>
   <p class="bio">
-    I'm a newsroom developer on The Boston Globe, where I
+    I'm a newsroom developer at The Boston Globe, where I
     create ambitious, data-driven interactive stories. I do the analysis,
     write the code and build the thing. I've made hundreds of charts, built
     interactive maps and scrollytelling experiences, and wrangled more
