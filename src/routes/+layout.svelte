@@ -1,7 +1,7 @@
 <script>
   import '../app.css';
-  import ScrollToTop from '$lib/components/ScrollToTop.svelte';
-  import MadeWithBubble from '$lib/components/MadeWithBubble.svelte';
+  import ScrollToTop from '#lib/components/ScrollToTop.svelte';
+  import MadeWithBubble from '#lib/components/MadeWithBubble.svelte';
 
   let { children } = $props();
 </script>
