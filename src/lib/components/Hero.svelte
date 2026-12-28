@@ -11,7 +11,7 @@
   <p class="bio">
     I'm a newsroom developer at The Boston Globe, where I
     create ambitious, data-driven interactive stories. I do the analysis,
-    write the code and build the thing. I've made hundreds of charts, built
+    write the code and build it. I've made hundreds of charts,
     interactive maps and scrollytelling experiences, and wrangled more
     datasets than I'd like to admit. It's all in service of making complicated
     things make sense, and I'm happiest when the work changes how someone
