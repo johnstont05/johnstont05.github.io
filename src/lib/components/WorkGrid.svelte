@@ -17,6 +17,30 @@
     );
   }
 
+  function isVideo(src) {
+    return /\.(mov|mp4|webm)$/i.test(src || '');
+  }
+
+  // Per-video playback speed and zoom, matched on filename
+  const DEFAULT_VIDEO = { speed: 3, zoom: 1.3 }; // zoom crops past white margins in the recording
+  const VIDEO_SETTINGS = {
+    'time-zones': { speed: 2, zoom: 1 },
+  };
+
+  function videoSettings(src) {
+    const key = Object.keys(VIDEO_SETTINGS).find((k) => src.includes(k));
+    return key ? VIDEO_SETTINGS[key] : DEFAULT_VIDEO;
+  }
+
+  // Autoplay silently, unless the visitor prefers reduced motion
+  function autoplay(node, speed) {
+    node.muted = true;
+    node.defaultPlaybackRate = speed;
+    node.playbackRate = speed;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    node.play().catch(() => {});
+  }
+
   function parseTags(tagString) {
     return tagString
       ? tagString.split(/\s*(?:,|\band\b|&)\s*/i).map((t) => t.trim()).filter(Boolean)
@@ -65,7 +89,10 @@
               class="img"
               style={imgSrc ? '' : `background: ${fallbackColors[globalIndex % fallbackColors.length]}`}
             >
-              {#if imgSrc}
+              {#if isVideo(imgSrc)}
+                {@const video = videoSettings(imgSrc)}
+                <video src={imgSrc} aria-label={clip.title} style="transform: scale({video.zoom})" use:autoplay={video.speed} muted loop playsinline preload="metadata"></video>
+              {:else if imgSrc}
                 <img src={imgSrc} alt={clip.title} />
               {/if}
             </div>
@@ -170,7 +197,8 @@
     flex-shrink: 0;
     overflow: hidden;
   }
-  .img img {
+  .img img,
+  .img video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -188,7 +216,7 @@
 
   .meta {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.625rem;
   }
@@ -199,14 +227,15 @@
     font-weight: 600;
     text-transform: uppercase;
     color: var(--ink2, #555);
+    flex-shrink: 0;
   }
 
   .tag-row {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.3125rem;
     justify-content: flex-end;
-    overflow: hidden;
+    min-width: 0;
   }
 
   .tool-tag {

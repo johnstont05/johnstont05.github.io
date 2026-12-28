@@ -9,13 +9,15 @@
     <span class="sep">*</span> developer
   </div>
   <p class="bio">
-    I do the analysis, write the code and build the thing. I've made hundreds
-    of charts, built interactive maps and scrollytelling experiences and
-    wrangled more datasets than I'd like to admit — all in service of making
-    complicated things make sense. I'm happiest when the work actually changes
-    how someone understands something. <br /><br />
-    When I'm not in a spreadsheet, I'm either drawing on my iPad, listening to
-    an audiobook or collecting pins from somewhere I've traveled to.
+    I'm a newsroom developer on The Boston Globe, where I
+    create ambitious, data-driven interactive stories. I do the analysis,
+    write the code and build the thing. I've made hundreds of charts, built
+    interactive maps and scrollytelling experiences, and wrangled more
+    datasets than I'd like to admit. It's all in service of making complicated
+    things make sense, and I'm happiest when the work changes how someone
+    understands something.<br /><br />
+    When I'm not in a spreadsheet, I'm drawing on my iPad, listening to an
+    audiobook or collecting pins from places I've traveled.
   </p>
   <p class="jump-sentence">
     Take a look at my <a href="#work" class="jump-inline">work</a>
