@@ -1,8 +1,8 @@
 <script>
   // @ts-nocheck
-  import WorkGrid from "$lib/components/WorkGrid.svelte";
-  import Hero from "$lib/components/Hero.svelte";
-  import SectionHead from "$lib/components/SectionHead.svelte";
+  import WorkGrid from "#lib/components/WorkGrid.svelte";
+  import Hero from "#lib/components/Hero.svelte";
+  import SectionHead from "#lib/components/SectionHead.svelte";
   export let data;
 
   function dateValue(str) {
